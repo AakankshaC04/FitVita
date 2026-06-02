@@ -1,16 +1,16 @@
 <?php
-include '../includes/auth.php';
+include '../includes/admin_auth.php';
 include '../includes/db.php';
 
 $orders = mysqli_query($conn,
 "SELECT orders.*, users.name
- FROM orders
- JOIN users
- ON orders.user_id = users.id");
-?>
+FROM orders
+JOIN users
+ON orders.user_id = users.id");
 
-<?php include '../includes/header.php'; ?>
-<?php include '../includes/navbar.php'; ?>
+include '../includes/header.php';
+include '../includes/navbar.php';
+?>
 
 <div class="container mt-5">
 
@@ -25,21 +25,17 @@ $orders = mysqli_query($conn,
             <th>Status</th>
         </tr>
 
-        <?php while($row = mysqli_fetch_assoc($orders)){ ?>
+        <?php while($row=mysqli_fetch_assoc($orders)){ ?>
 
         <tr>
 
-            <td><?php echo $row["id"]; ?></td>
+            <td><?php echo $row['id']; ?></td>
 
-            <td><?php echo $row["name"]; ?></td>
+            <td><?php echo $row['name']; ?></td>
 
-            <td>
-                €<?php echo $row["total_amount"]; ?>
-            </td>
+            <td>€<?php echo $row['total_amount']; ?></td>
 
-            <td>
-                <?php echo $row["status"]; ?>
-            </td>
+            <td><?php echo $row['status']; ?></td>
 
         </tr>
 

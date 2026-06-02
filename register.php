@@ -1,4 +1,6 @@
 <?php
+
+session_start();
 include 'includes/db.php';
 
 $msg = "";
@@ -11,11 +13,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $sql = "INSERT INTO users (name, email, password, role)
             VALUES ('$name', '$email', '$password', 'user')";
 
-    if (mysqli_query($conn, $sql)) {
-        $msg = "Registered successfully. You can login now.";
-    } else {
-        $msg = "Error: " . mysqli_error($conn);
-    }
+   if (mysqli_query($conn, $sql)) {
+    $msg = "Registration successful!";
+} else {
+    $msg = "Email already exists.";
+}
 }
 
 include 'includes/header.php';

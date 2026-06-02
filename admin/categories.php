@@ -1,24 +1,25 @@
 <?php
-include '../includes/auth.php';
+include '../includes/admin_auth.php';
 include '../includes/db.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $name = mysqli_real_escape_string($conn, $_POST["name"]);
+
+    $name = mysqli_real_escape_string($conn,$_POST["name"]);
 
     mysqli_query($conn,
-    "INSERT INTO categories (name)
-     VALUES ('$name')");
+    "INSERT INTO categories(name)
+    VALUES('$name')");
 
     header("Location: categories.php");
     exit;
 }
 
 if (isset($_GET["delete"])) {
+
     $id = intval($_GET["delete"]);
 
     mysqli_query($conn,
-    "DELETE FROM categories
-     WHERE id=$id");
+    "DELETE FROM categories WHERE id=$id");
 
     header("Location: categories.php");
     exit;
@@ -26,10 +27,10 @@ if (isset($_GET["delete"])) {
 
 $categories = mysqli_query($conn,
 "SELECT * FROM categories");
-?>
 
-<?php include '../includes/header.php'; ?>
-<?php include '../includes/navbar.php'; ?>
+include '../includes/header.php';
+include '../includes/navbar.php';
+?>
 
 <div class="container mt-5">
 
@@ -37,12 +38,11 @@ $categories = mysqli_query($conn,
 
     <form method="post" class="mb-4">
 
-        <input
-            type="text"
-            name="name"
-            class="form-control mb-2"
-            placeholder="Category Name"
-            required>
+        <input class="form-control mb-2"
+               type="text"
+               name="name"
+               placeholder="Category Name"
+               required>
 
         <button class="btn">
             Add Category
@@ -58,18 +58,20 @@ $categories = mysqli_query($conn,
             <th>Action</th>
         </tr>
 
-        <?php while($row = mysqli_fetch_assoc($categories)){ ?>
+        <?php while($row=mysqli_fetch_assoc($categories)){ ?>
 
         <tr>
-            <td><?php echo $row["id"]; ?></td>
 
-            <td><?php echo $row["name"]; ?></td>
+            <td><?php echo $row['id']; ?></td>
+
+            <td><?php echo $row['name']; ?></td>
 
             <td>
-                <a href="?delete=<?php echo $row["id"]; ?>">
+                <a href="?delete=<?php echo $row['id']; ?>">
                     Delete
                 </a>
             </td>
+
         </tr>
 
         <?php } ?>

@@ -1,13 +1,13 @@
 <?php
-include '../includes/auth.php';
+include '../includes/admin_auth.php';
 include '../includes/db.php';
 
 $users = mysqli_query($conn,
 "SELECT * FROM users");
-?>
 
-<?php include '../includes/header.php'; ?>
-<?php include '../includes/navbar.php'; ?>
+include '../includes/header.php';
+include '../includes/navbar.php';
+?>
 
 <div class="container mt-5">
 
@@ -22,17 +22,17 @@ $users = mysqli_query($conn,
             <th>Role</th>
         </tr>
 
-        <?php while($row = mysqli_fetch_assoc($users)){ ?>
+        <?php while($row=mysqli_fetch_assoc($users)){ ?>
 
         <tr>
 
-            <td><?php echo $row["id"]; ?></td>
+            <td><?php echo $row['id']; ?></td>
 
-            <td><?php echo $row["name"]; ?></td>
+            <td><?php echo $row['name']; ?></td>
 
-            <td><?php echo $row["email"]; ?></td>
+            <td><?php echo $row['email']; ?></td>
 
-            <td><?php echo $row["role"]; ?></td>
+            <td><?php echo $row['role']; ?></td>
 
         </tr>
 

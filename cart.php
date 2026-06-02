@@ -11,12 +11,20 @@ if (isset($_GET['action']) && isset($_GET['id'])) {
     $id = $_GET['id'];
 
     if ($_GET['action'] == 'add') {
-        if (isset($_SESSION['cart'][$id])) {
-            $_SESSION['cart'][$id]++;
-        } else {
-            $_SESSION['cart'][$id] = 1;
-        }
+
+    $qty = isset($_GET['qty'])
+           ? intval($_GET['qty'])
+           : 1;
+
+    if (isset($_SESSION['cart'][$id])) {
+
+        $_SESSION['cart'][$id] += $qty;
+
+    } else {
+
+        $_SESSION['cart'][$id] = $qty;
     }
+}
 
     if ($_GET['action'] == 'remove') {
         unset($_SESSION['cart'][$id]);
@@ -59,6 +67,7 @@ if (isset($_GET['action']) && isset($_GET['id'])) {
         </table>
 
         <h4>Grand Total: €<?php echo $grandTotal; ?></h4>
+<a href="checkout.php" class="btn">Checkout</a>        
     <?php } ?>
 </div>
 
